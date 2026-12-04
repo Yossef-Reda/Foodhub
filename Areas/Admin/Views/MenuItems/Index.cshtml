@@ -1,0 +1,39 @@
+﻿@model Restaurant
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Menu items";
+    var restaurants = (List<Restaurant>)ViewBag.Restaurants;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 m-0">Menu — @Model.Name</h1>
+    <a asp-action="Create" asp-route-restaurantId="@Model.Id" class="btn btn-brand">+ New item</a>
+</div>
+
+@* فورم GET بيغيّر الـ restaurantId في الـ Query String
+   asp-items + SelectList(..., selectedValue) → المطعم الحالي بيبقى selected *@
+<form asp-action="Index" method="get" class="mb-3" style="max-width:360px">
+    <select name="restaurantId" class="form-select" onchange="this.form.submit()"
+            asp-items="@(new SelectList(restaurants, nameof(Restaurant.Id), nameof(Restaurant.Name), Model.Id))"></select>
+</form>
+
+<div class="table-responsive bg-white rounded shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Item</th><th class="text-end">Price</th><th>Available</th><th>Popular</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var m in Model.MenuItems)
+            {
+                <tr>
+                    <td>@m.Name<div class="small text-muted">@m.Description</div></td>
+                    <td class="text-end">@m.Price.ToString("0.00")</td>
+                    <td>@(m.IsAvailable ? "✅" : "—")</td>
+                    <td>@(m.IsPopular ? "🔥" : "")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@m.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

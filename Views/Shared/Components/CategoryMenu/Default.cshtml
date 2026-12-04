@@ -1,0 +1,17 @@
+﻿@model List<CategoryMenuItem>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cuisines</a>
+    <ul class="dropdown-menu">
+        @foreach (var c in Model)
+        {
+            <li>
+                @* asp-area="" مهمة: لو إحنا جوه Admin Area، من غيرها اللينك هيروح /admin/restaurants *@
+                <a class="dropdown-item d-flex justify-content-between gap-3"
+                   asp-area="" asp-controller="Restaurants" asp-action="Index" asp-route-category="@c.Slug">
+                    <span>@c.Icon @c.Name</span>
+                    <span class="badge bg-light text-dark">@c.RestaurantCount</span>
+                </a>
+            </li>
+        }
+    </ul>
+</li>

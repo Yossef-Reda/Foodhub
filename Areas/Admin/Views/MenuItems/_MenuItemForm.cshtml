@@ -1,0 +1,31 @@
+﻿@model MenuItem
+@* Partial مشترك بين Create و Edit *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<input type="hidden" asp-for="RestaurantId" />
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Price" class="form-label"></label>
+        @* decimal → type="text" → ينفع "١٢٠" (FlexibleDecimalModelBinder + validation.js) *@
+        <input asp-for="Price" class="form-control" placeholder="١٢٠ أو 120" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="col-auto form-check ms-2">
+        <input asp-for="IsAvailable" class="form-check-input" />
+        <label asp-for="IsAvailable" class="form-check-label"></label>
+    </div>
+    <div class="col-auto form-check ms-2">
+        <input asp-for="IsPopular" class="form-check-input" />
+        <label asp-for="IsPopular" class="form-check-label"></label>
+    </div>
+</div>

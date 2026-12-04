@@ -1,0 +1,51 @@
+﻿/* ===== S4: FoodHub theme ===== */
+:root {
+    --fh-brand: #ff5a1f;
+    --fh-brand-dark: #d9480f;
+    --fh-bg: #fafafa;
+    --fh-radius: 14px;
+}
+
+html { font-size: 15px; }
+body { background: var(--fh-bg); display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+.text-brand { color: var(--fh-brand); }
+.btn-brand { background: var(--fh-brand); color: #fff; border: none; }
+.btn-brand:hover, .btn-brand:focus { background: var(--fh-brand-dark); color: #fff; }
+
+.fh-navbar .nav-link.active { color: var(--fh-brand) !important; font-weight: 600; border-bottom: 2px solid var(--fh-brand); }
+
+.fh-hero {
+    background: linear-gradient(135deg, var(--fh-brand), #ff922b);
+    color: #fff;
+    padding: 4rem 0;
+    margin-bottom: 1.5rem;
+}
+.fh-hero h1 { font-weight: 800; }
+
+.card { border-radius: var(--fh-radius); border: none; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.08) !important; }
+
+.fh-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--fh-brand); color: #fff; font-size: 1.5rem; font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fh-footer { padding: 1rem 0; background: #fff; }
+
+/* ===== Media Queries: نفس الصفحة بشكل مختلف حسب الشاشة ===== */
+@media (max-width: 767.98px) {            /* موبايل + تابلت صغير */
+    .fh-hero { padding: 2rem 0; text-align: center; }
+    .fh-hero h1 { font-size: 2rem; }
+}
+
+@media (min-width: 1400px) {              /* شاشات كبيرة */
+    .fh-hero { padding: 6rem 0; }
+}
+
+@media print {                            /* الطباعة (فاتورة الأوردر — Phase 3) */
+    .fh-navbar, .fh-footer, .btn, .sidebar, .topbar { display: none !important; }
+}

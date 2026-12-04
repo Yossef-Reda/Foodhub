@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FoodHub Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* site.css → btn-brand والألوان · admin.css → السايدبار *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin">
+    @* Layout مستقل عن _Layout — بيتحدد في Areas/Admin/_ViewStart.cshtml *@
+    <div class="d-flex">
+
+        @* ===== Sidebar ===== (offcanvas-lg: ثابت في الشاشات الكبيرة، drawer في الموبايل) *@
+        <aside class="sidebar offcanvas-lg offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebar">
+            <div class="d-flex align-items-center p-3 border-bottom border-secondary">
+                <a class="navbar-brand fw-bold text-white" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">🍔 FoodHub <small class="text-warning">Admin</small></a>
+                <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar"></button>
+            </div>
+            <nav class="nav flex-column p-2">
+                @* fh-active = الـ Custom Tag Helper — بيقارن الـ Controller والـ Area بالصفحة الحالية *@
+                <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" fh-active>📊 Dashboard</a>
+                <a class="nav-link" asp-area="Admin" asp-controller="Restaurants" asp-action="Index" fh-active>🏪 Restaurants</a>
+                <a class="nav-link" asp-area="Admin" asp-controller="Reviews" asp-action="Index" fh-active>⭐ Reviews</a>
+                <a class="nav-link" asp-area="Admin" asp-controller="MenuItems" asp-action="Index" fh-active>🍽️ Menu items</a>
+                <a class="nav-link" asp-area="Admin" asp-controller="Categories" asp-action="Index" fh-active>🗂️ Categories</a>
+                <hr class="border-secondary" />
+                @* asp-area="" → نطلع للموقع العام *@
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">← Back to site</a>
+            </nav>
+        </aside>
+
+        <div class="flex-grow-1 min-vw-0">
+            <header class="topbar d-flex align-items-center gap-2 px-3 py-2 border-bottom bg-white">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar">☰</button>
+                <span class="h5 m-0">@ViewData["Title"]</span>
+                <span class="ms-auto text-muted small">👤 Admin</span>
+            </header>
+
+            <main class="p-3 p-md-4">
+                <partial name="_StatusMessage" />
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

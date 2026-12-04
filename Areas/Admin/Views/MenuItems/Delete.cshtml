@@ -1,0 +1,11 @@
+﻿@model MenuItem
+@{
+    ViewData["Title"] = "Delete menu item";
+}
+
+<h1 class="h3 text-danger">Delete "@Model.Name" from @Model.Restaurant?.Name?</h1>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="mt-3">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Index" asp-route-restaurantId="@Model.RestaurantId" class="btn btn-link">Cancel</a>
+</form>

@@ -1,0 +1,50 @@
+﻿@model List<Restaurant>
+@{
+    ViewData["Title"] = "Restaurants";
+    var categories = (List<Category>)ViewBag.Categories;
+    var current = ViewData["CurrentCategory"] as string;
+}
+
+@section Breadcrumbs {
+    <li class="breadcrumb-item @(current is null ? "active" : "")"><a asp-action="Index" asp-route-category="">Restaurants</a></li>
+    @if (current is not null)
+    {
+        <li class="breadcrumb-item active" aria-current="page">@categories.FirstOrDefault(c => c.Slug == current)?.Name</li>
+    }
+}
+
+<h1 class="mb-3">🍔 Restaurants (@Model.Count)</h1>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <input type="hidden" name="category" value="@current" />
+    <div class="col-md-6">
+        <input type="search" name="q" value="@ViewData["Search"]" class="form-control" placeholder="Search restaurants..." />
+    </div>
+    <div class="col-auto"><button class="btn btn-brand">Search</button></div>
+</form>
+
+<div class="mb-4 d-flex flex-wrap gap-2">
+    @* asp-route-category="" → نمسح الـ category الحالية (وإلا الـ Routing يورّثها من الـ URL) *@
+    <a asp-action="Index" asp-route-category="" class="btn btn-sm @(current is null ? "btn-dark" : "btn-outline-dark")">All</a>
+    @foreach (var c in categories)
+    {
+        @* asp-route-category → /cuisine/pizza (الـ route "cuisine") *@
+        <a asp-action="Index" asp-route-category="@c.Slug"
+           class="btn btn-sm @(c.Slug == current ? "btn-dark" : "btn-outline-dark")">@c.Icon @c.Name</a>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No restaurants match your search.</div>
+}
+
+<div class="row g-3">
+    @foreach (var r in Model)
+    {
+        @* Grid: كارت 1 / 2 / 3 / 4 في الصف حسب الشاشة *@
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <partial name="_RestaurantCard" model="r" />
+        </div>
+    }
+</div>

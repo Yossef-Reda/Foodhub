@@ -1,0 +1,18 @@
+@model Review
+@{
+    ViewData["Title"] = "Delete review";
+}
+
+<h1 class="h3 text-danger">Delete review by @Model.CustomerName?</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="fw-semibold">@Model.Restaurant?.Name · @(new string('⭐', Model.Rating))</div>
+        <div class="text-muted">@Model.Comment</div>
+    </div>
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Index" asp-route-restaurantId="@Model.RestaurantId" class="btn btn-link">Cancel</a>
+</form>
